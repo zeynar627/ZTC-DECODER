@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e11">
+  <title>ZTC — Lua Decompiler</title>
+  <meta name="description" content="Inspect and decompile Lua bytecode locally in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ZTC home"><span class="brand-mark">Z<span>.</span></span><span><strong>ZTC</strong><small>LUA DECOMPILER</small></span></a>
+    <nav><a class="active" href="#workspace">Workspace</a><a href="#jobs">Jobs</a><a href="https://github.com/zeynar627/ZTC-DECODER" target="_blank" rel="noopener">GitHub ↗</a></nav>
+    <span class="local-badge"><span></span> LOCAL PROCESSING</span>
+  </header>
+  <main id="workspace">
+    <section class="intro"><div><div class="eyebrow"><span></span> BYTECODE WORKSPACE <b> / </b> 01</div><h1>Make sense of<br><em>what's inside.</em></h1><p>Inspect, decompile, and explore Lua bytecode in one private workspace. Your files stay in your browser.</p></div><div class="intro-aside"><span>POWERED BY</span><strong>Rust + WebAssembly</strong><small>Built on jte/lua-decompiler ↗</small></div></section>
+    <section class="upload-card" id="drop" aria-label="File drop zone">
+      <div class="upload-icon">↥</div><div class="upload-copy"><h2>Drop files to get started</h2><p>Lua bytecode, Lua source, or an unknown file to inspect</p><div class="file-types"><span>.LUA</span><span>.LUAC</span><span>.LUAU</span><span>OTHER</span></div></div>
+      <div class="upload-actions"><button id="choose" class="primary">Choose files <span>↗</span></button><button id="folder" class="secondary">Choose folder</button><small>or paste a file from your clipboard</small></div>
+      <input id="files" type="file" multiple hidden><input id="directory" type="file" webkitdirectory multiple hidden>
+    </section>
+    <div class="strip"><div><span class="status-dot"></span> PRIVATE BY DESIGN</div><div>ENGINE TARGETS <strong>Lua 5.1–5.5 <i>·</i> LuaJIT 2.0/2.1 <i>·</i> Luau 3–14</strong></div><div>MAX <strong>64 MB / FILE</strong></div></div>
+    <section class="workspace-heading" id="jobs"><div><div class="eyebrow"><span></span> YOUR WORKSPACE</div><h2>Analysis jobs <span id="job-count">00</span></h2></div><p>Results are kept in this tab only.</p></section>
+    <section class="workspace-grid">
+      <aside class="panel jobs-panel"><div class="panel-head"><span>JOB QUEUE</span><span id="queue-count">0 FILES</span></div><div id="job-list" class="job-list"><div class="empty-list"><span>⌁</span><strong>No jobs yet</strong><small>Add files to start an analysis.</small></div></div></aside>
+      <div class="panel result-panel"><div class="panel-head result-head"><div><span>ANALYSIS</span><h3 id="result-title">Your results will appear here</h3><p id="result-meta">Select a job to inspect its output.</p></div><button id="cancel" class="secondary compact" hidden>Cancel job</button></div>
+        <div id="empty-result" class="empty-result"><div class="empty-graphic"><span>⌘</span></div><h3>Ready when you are.</h3><p>Add a file above to see its source, disassembly,<br>control flow, and analysis report.</p><div class="empty-steps"><span>01 &nbsp; ADD FILE</span><b>→</b><span>02 &nbsp; INSPECT</span><b>→</b><span>03 &nbsp; EXPORT</span></div></div>
+        <div id="result" hidden><div class="tabs" role="tablist"><button data-tab="source" class="selected">Source</button><button data-tab="disasm">Disassembly</button><button data-tab="cfg">CFG</button><button data-tab="analysis">Analysis</button><button data-tab="report">Report</button><button data-tab="warnings">Warnings <span id="warning-count">0</span></button></div>
+          <div class="viewer-head"><span id="view-label">SOURCE OUTPUT</span><div><input id="search" type="search" placeholder="Search output" aria-label="Search output"><button id="copy" class="text-button">Copy</button><button id="download" class="text-button">Download ↓</button></div></div>
+          <div id="code-wrap" class="code-wrap"><pre id="gutter" aria-hidden="true"></pre><pre id="output"></pre></div><div id="sections" class="sections" hidden></div><div id="section-detail" class="section-detail" hidden></div>
+          <div class="export-row"><span>EXPORT ARTIFACTS</span><button data-download="source">Source ↓</button><button data-download="disasm">Disassembly ↓</button><button data-download="report">Report TXT ↓</button><button data-download="analysis">Analysis JSON ↓</button><button data-download="cfg">CFG DOT ↓</button></div>
+        </div>
+      </div>
+    </section>
+    <footer><span><b>ZTC</b> &nbsp; / &nbsp; LUA DECOMPILER</span><span>Runs locally in your browser <i>●</i></span><a href="https://github.com/jte/lua-decompiler" target="_blank" rel="noopener">Engine by jte/lua-decompiler ↗</a></footer>
+  </main>
+</body>
+</html>
