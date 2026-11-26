@@ -8,16 +8,37 @@ ZTC is a browser workspace built on [jte/lua-decompiler](https://github.com/jte/
 
 ## Run locally
 
-Install Rust with the `wasm32-unknown-unknown` target, Node.js and `wasm-pack` 0.15.1. From the repository root:
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fa463929014060cc8c3f03b49838231c7779dc912c27eddd5dfa4eb4c3f537a6 -->
+
+The repository includes the ready-to-run website and its compiled WebAssembly engine. Install Python 3, then run from the repository root:
+
+```sh
+./run-local.sh
+```
+
+On Windows, run `run-local.bat` with Python 3 installed. Open **http://localhost:8080/** and keep the terminal open. The site needs a local web server; opening the HTML file directly will not load its worker. SHA-256 requires HTTPS or localhost. Files are processed in your browser.
+
+### Rebuild the engine
+
+The Rust engine source and upstream CLI are included in this repository. To rebuild the website after modifying the engine, install Rust, Node.js and `wasm-pack` 0.15.1, then run:
 
 ```sh
 rustup target add wasm32-unknown-unknown
 cd web
 npm run build
-python3 -m http.server 8080 --directory dist
 ```
 
-Open `http://localhost:8080`. SHA-256 requires HTTPS or localhost. Upload by picker, folder, drop, or clipboard. Files are processed sequentially in this tab. The report and JSON share the same section data. The upstream CLI can also be used: `cargo run -p cli -- input.luac output.lua --decompile`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b78ae51d422a44cd9c0dbab083bd6523a2c6e1314912a80e141bd40af42f0d6c -->
+
+This refreshes the checked-in files `web/www/pkg/lua_decompiler_web.js`, `web/www/pkg/lua_decompiler_web_bg.wasm` and `web/www/pkg/BUILD-INFO.txt`, and creates `web/dist` for deployment. Commit all three generated files together when updating them.
+
+<!-- /coderabbit-ai-generated:v1 --> To use the native CLI, run `cargo run -p cli -- input.luac output.lua --decompile` from the repository root.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Deployment
 

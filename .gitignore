@@ -1,5 +1,8 @@
 /target
-/web/www/pkg
+/web/www/pkg/*
+!/web/www/pkg/BUILD-INFO.txt
+!/web/www/pkg/lua_decompiler_web.js
+!/web/www/pkg/lua_decompiler_web_bg.wasm
 /web/dist
 /web/.wrangler
 node_modules/
